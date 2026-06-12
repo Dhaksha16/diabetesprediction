@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Diabetes Application</title>
+    <!-- Use Bootstrap for simple yet cohesive formatting -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Embed contextual external styling -->
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+
+<body class="bg-light d-flex align-items-center" style="min-height: 100vh;">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <!-- Classification Delivery Form Structure -->
+                <div class="card custom-card shadow-lg border-0 text-center p-5">
+                    <h2 class="mb-4 text-secondary">Diagnostic Prediction</h2>
+
+                    <!-- Dynamic diagnostic alert structure derived logically from backend ML calculation -->
+                    <div class="alert alert-{{ color }} py-5 mb-4 mx-0 rounded-4 shadow-sm result-banner" role="alert">
+                        <h2 class="mb-0 fw-bold">{{ prediction_text }}</h2>
+                    </div>
+
+                    <p class="text-muted mb-4 px-3" style="font-size: 0.95rem;">
+                        * This assessment is yielded by a <strong>Supervised Learning Scheme (Random Forest)</strong>
+                        leveraging the Pima Indians structural dataset. It denotes a statistical probability but does
+                        not replace qualified medical examination.
+                    </p>
+
+                    <!-- Redirect contextual button resetting application procedure -->
+                    <a href="/" class="btn btn-outline-primary btn-lg rounded-pill px-5 shadow-sm mt-2">New
+                        Prediction</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essential responsive viewport meta tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Modelling for Diabetes Using Supervised Learning</title>
+    <!-- Use Bootstrap for visual framing without extra dependency constraints -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <!-- Machine Learning Visual Display Card -->
+            <div class="card custom-card shadow border-0 p-4">
+                <div class="card-body">
+                    <h2 class="text-center text-primary mb-3">Diabetes Prediction Model</h2>
+                    <h5 class="text-center text-secondary mb-4">Machine Learning Diagnosis Based On Supervised Learning Algorithms</h5>
+                    
+                    {% if missing_model %}
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Warning!</strong> The Machine Learning model weights (Pickle files) could not be loaded. Please run the training script.
+                    </div>
+                    {% endif %}
+
+                    <!-- Form submission maps input explicitly mapped features directly matching model design -->
+                    <form action="/predict" method="POST">
+                        <div class="row mb-3 mt-4">
+                            <!-- Feature 1 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="pregnancies" class="form-label fw-bold">Pregnancies (Number of times)</label>
+                                <input type="number" class="form-control" id="pregnancies" name="pregnancies" value="0" required min="0" step="1">
+                            </div>
+                            <!-- Feature 2 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="glucose" class="form-label fw-bold">Glucose Concentration</label>
+                                <input type="number" class="form-control" id="glucose" name="glucose" placeholder="e.g. 120" required min="0" step="any">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <!-- Feature 3 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="blood_pressure" class="form-label fw-bold">Diastolic Blood Pressure (mm Hg)</label>
+                                <input type="number" class="form-control" id="blood_pressure" name="blood_pressure" placeholder="e.g. 70" required min="0" step="any">
+                            </div>
+                            <!-- Feature 4 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="skin_thickness" class="form-label fw-bold">Triceps Skin Thickness (mm)</label>
+                                <input type="number" class="form-control" id="skin_thickness" name="skin_thickness" placeholder="e.g. 20" required min="0" step="any">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <!-- Feature 5 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="insulin" class="form-label fw-bold">2-Hour Serum Insulin (mu U/ml)</label>
+                                <input type="number" class="form-control" id="insulin" name="insulin" placeholder="e.g. 79" required min="0" step="any">
+                            </div>
+                            <!-- Feature 6 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="bmi" class="form-label fw-bold">Body Mass Index (BMI)</label>
+                                <input type="number" class="form-control" id="bmi" name="bmi" placeholder="e.g. 32.0" required min="0" step="any">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <!-- Feature 7 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="dpf" class="form-label fw-bold">Diabetes Pedigree Function</label>
+                                <input type="number" class="form-control" id="dpf" name="dpf" placeholder="e.g. 0.5" required min="0" step="any">
+                            </div>
+                            <!-- Feature 8 -->
+                            <div class="col-md-6 mb-3">
+                                <label for="age" class="form-label fw-bold">Age (Years)</label>
+                                <input type="number" class="form-control" id="age" name="age" placeholder="e.g. 33" required min="1" step="1">
+                            </div>
+                        </div>
+                        
+                        <!-- Prediction Activation Context -->
+                        <div class="d-grid gap-2 col-8 mx-auto mt-2">
+                            <button type="submit" class="btn btn-primary btn-lg custom-btn shadow-sm" {% if missing_model %}disabled{% endif %}>
+                                Predict Diabetes Probability
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Incorporating interactive Bootstrap properties reliably via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
